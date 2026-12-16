@@ -25,21 +25,64 @@
     </a-entity>
 
     <!-- ===== SCÉNA: sem patří objekty aplikace (ukázku nahraďte) ===== -->
-    <a-sky color="#a9d8ff"></a-sky>
-    <a-plane rotation="-90 0 0" width="20" height="20" color="#7bb661"></a-plane>
+    <!-- Správce hry a generátor paketů -->
+    <a-entity id="hra" game-manager packet-spawner></a-entity>
 
-    <!-- Namiř paprskem z ruky a štípni prsty (na PC klik myší) -->
-    <a-box class="clickable" zmen-barvu position="0 1.5 -2.5" color="#e74c3c"></a-box>
+    <!-- Digitální tunel: tmavý prostor a neonová podlahová mřížka (y = 0) -->
+    <a-sky color="#050814"></a-sky>
+    <a-plane position="0 0 -4.5" rotation="-90 0 0" width="6" height="16" color="#070d1f" material="shader: flat"></a-plane>
 
-    <!-- Stůl s objekty na dosah ruky -->
-    <a-box position="0 0.4 -0.55" width="1" height="0.8" depth="0.4" color="#8d6e63"></a-box>
-    <!-- Chyť rukou -->
-    <a-sphere grabbable zmen-barvu="udalost: uchopeno" position="-0.2 0.9 -0.5" radius="0.07" color="#3498db"></a-sphere>
-    <!-- Tlačítko: zmáčkni ukazováčkem (na PC klik myší) -->
-    <a-cylinder position="0.2 0.81 -0.5" radius="0.075" height="0.02" color="#444"></a-cylinder>
-    <a-cylinder tlacitko zmen-barvu="udalost: dotyk" position="0.2 0.835 -0.5" radius="0.06" height="0.03" color="#f1c40f"></a-cylinder>
+    <!-- Podélné čáry neonové mřížky -->
+    <a-box position="-1.8 0.002 -4.5" width="0.02" height="0.003" depth="16" material="shader: flat; color: #00d2ff"></a-box>
+    <a-box position="-1.2 0.002 -4.5" width="0.02" height="0.003" depth="16" material="shader: flat; color: #0a4f70"></a-box>
+    <a-box position="-0.6 0.002 -4.5" width="0.02" height="0.003" depth="16" material="shader: flat; color: #0a4f70"></a-box>
+    <a-box position="0 0.002 -4.5" width="0.02" height="0.003" depth="16" material="shader: flat; color: #00d2ff"></a-box>
+    <a-box position="0.6 0.002 -4.5" width="0.02" height="0.003" depth="16" material="shader: flat; color: #0a4f70"></a-box>
+    <a-box position="1.2 0.002 -4.5" width="0.02" height="0.003" depth="16" material="shader: flat; color: #0a4f70"></a-box>
+    <a-box position="1.8 0.002 -4.5" width="0.02" height="0.003" depth="16" material="shader: flat; color: #00d2ff"></a-box>
 
-    <a-text value="Ahoj VR!" position="0 2.4 -2.5" align="center" width="4" color="#222"></a-text>
+    <!-- Příčné čáry neonové mřížky -->
+    <a-box position="0 0.002 -12" width="3.6" height="0.003" depth="0.02" material="shader: flat; color: #0a4f70"></a-box>
+    <a-box position="0 0.002 -10" width="3.6" height="0.003" depth="0.02" material="shader: flat; color: #0a4f70"></a-box>
+    <a-box position="0 0.002 -8" width="3.6" height="0.003" depth="0.02" material="shader: flat; color: #0a4f70"></a-box>
+    <a-box position="0 0.002 -6" width="3.6" height="0.003" depth="0.02" material="shader: flat; color: #0a4f70"></a-box>
+    <a-box position="0 0.002 -4" width="3.6" height="0.003" depth="0.02" material="shader: flat; color: #00d2ff"></a-box>
+    <a-box position="0 0.002 -2" width="3.6" height="0.003" depth="0.02" material="shader: flat; color: #0a4f70"></a-box>
+    <a-box position="0 0.002 0" width="3.6" height="0.003" depth="0.02" material="shader: flat; color: #00d2ff"></a-box>
+    <a-box position="0 0.002 2" width="3.6" height="0.003" depth="0.02" material="shader: flat; color: #0a4f70"></a-box>
+
+    <!-- Horní vodicí lišty tunelu -->
+    <a-box position="-1.6 2.15 -4.5" width="0.02" height="0.02" depth="16" material="shader: flat; color: #0a3d62"></a-box>
+    <a-box position="1.6 2.15 -4.5" width="0.02" height="0.02" depth="16" material="shader: flat; color: #0a3d62"></a-box>
+
+    <!-- Serverové jádro za hráčem na pozici [0, 1.5, 2.5] -->
+    <a-entity id="server-core" position="0 1.5 2.5">
+      <a-cylinder position="0 -0.65 0" radius="0.45" height="0.12" color="#121c38"></a-cylinder>
+      <a-cylinder position="0 0.65 0" radius="0.45" height="0.12" color="#121c38"></a-cylinder>
+      <a-torus position="0 -0.58 0" rotation="90 0 0" radius="0.42" radius-tubular="0.015" material="shader: flat; color: #00f3ff"></a-torus>
+      <a-torus position="0 0.58 0" rotation="90 0 0" radius="0.42" radius-tubular="0.015" material="shader: flat; color: #00f3ff"></a-torus>
+      <a-cylinder id="server-valec" position="0 0 0" radius="0.35" height="1.15" material="shader: flat; color: #00f3ff; opacity: 0.85; transparent: true"></a-cylinder>
+      <a-text id="server-text" value="SERVER CORE\nSTABILITA: 100 %" position="0 0.95 0" rotation="0 180 0" align="center" width="3" color="#00f3ff"></a-text>
+    </a-entity>
+
+    <!-- HUD panel nad tunelem na pozici [0, 2.5, -4] -->
+    <a-entity id="hud-panel" position="0 2.5 -4">
+      <a-box width="3.4" height="1.15" depth="0.06" color="#091126" material="shader: flat"></a-box>
+      <a-box position="0 0.58 0" width="3.44" height="0.03" depth="0.07" material="shader: flat; color: #00f3ff"></a-box>
+      <a-box position="0 -0.58 0" width="3.44" height="0.03" depth="0.07" material="shader: flat; color: #00f3ff"></a-box>
+      <a-text value="KYBERNETICKY FIREWALL" position="0 0.36 0.04" align="center" width="4" color="#00f3ff"></a-text>
+      <a-text id="hud-stav" value="SKORE: 0   |   STABILITA: 100 %" position="0 0.02 0.04" align="center" width="4.2" color="#ffffff"></a-text>
+      <a-text id="hud-zprava" value="Nic cervene viry (+10), nech zelene pakety (+5)" position="0 -0.32 0.04" align="center" width="3.2" color="#8be9fd"></a-text>
+    </a-entity>
+
+    <!-- Restartovací konzole naboku vpravo (na dosah ruky po otočení doprava) -->
+    <a-entity id="restart-stanice" position="0.55 0 0">
+      <a-box position="0 0.41 0" width="0.3" height="0.82" depth="0.3" color="#0d1630"></a-box>
+      <a-box position="0 0.81 0" width="0.31" height="0.02" depth="0.31" material="shader: flat; color: #00f3ff"></a-box>
+      <a-cylinder position="0 0.83 0" radius="0.095" height="0.02" color="#1c2b4d"></a-cylinder>
+      <a-cylinder id="tlacitko-restart" tlacitko="hloubka: 0.015" position="0 0.855 0" radius="0.075" height="0.035" color="#00f3ff"></a-cylinder>
+      <a-text id="restart-text" value="RESTART" position="0 1.04 0" rotation="0 -90 0" align="center" width="2.2" color="#00f3ff"></a-text>
+    </a-entity>
 
   </a-scene>
 </body>
