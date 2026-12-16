@@ -67,21 +67,60 @@
 
     <!-- HUD panel nad tunelem na pozici [0, 2.5, -4] -->
     <a-entity id="hud-panel" position="0 2.5 -4">
-      <a-box width="3.4" height="1.15" depth="0.06" color="#091126" material="shader: flat"></a-box>
-      <a-box position="0 0.58 0" width="3.44" height="0.03" depth="0.07" material="shader: flat; color: #00f3ff"></a-box>
-      <a-box position="0 -0.58 0" width="3.44" height="0.03" depth="0.07" material="shader: flat; color: #00f3ff"></a-box>
-      <a-text value="KYBERNETICKY FIREWALL" position="0 0.36 0.04" align="center" width="4" color="#00f3ff"></a-text>
-      <a-text id="hud-stav" value="SKORE: 0   |   STABILITA: 100 %" position="0 0.02 0.04" align="center" width="4.2" color="#ffffff"></a-text>
-      <a-text id="hud-zprava" value="Nic cervene viry (+10), nech zelene pakety (+5)" position="0 -0.32 0.04" align="center" width="3.2" color="#8be9fd"></a-text>
+      <a-box width="3.8" height="1.25" depth="0.06" color="#091126" material="shader: flat"></a-box>
+      <a-box position="0 0.62 0" width="3.84" height="0.03" depth="0.07" material="shader: flat; color: #00f3ff"></a-box>
+      <a-box position="0 -0.62 0" width="3.84" height="0.03" depth="0.07" material="shader: flat; color: #00f3ff"></a-box>
+      <a-text value="KYBERNETICKY FIREWALL" position="0 0.42 0.04" align="center" width="4" color="#00f3ff"></a-text>
+      <a-text id="hud-stav" value="SKORE: 0  |  STABILITA: 100 %  |  MOD: ZAKLADNI" position="0 0.06 0.04" align="center" width="3.8" color="#ffffff"></a-text>
+      <a-text id="hud-zprava" value="Cervena: znic (+10)   |   Zelena: nech proletet (+5)" position="0 -0.32 0.04" align="center" width="3.3" color="#8be9fd"></a-text>
     </a-entity>
 
-    <!-- Restartovací konzole naboku vpravo (na dosah ruky po otočení doprava) -->
-    <a-entity id="restart-stanice" position="0.55 0 0">
-      <a-box position="0 0.41 0" width="0.3" height="0.82" depth="0.3" color="#0d1630"></a-box>
-      <a-box position="0 0.81 0" width="0.31" height="0.02" depth="0.31" material="shader: flat; color: #00f3ff"></a-box>
-      <a-cylinder position="0 0.83 0" radius="0.095" height="0.02" color="#1c2b4d"></a-cylinder>
-      <a-cylinder id="tlacitko-restart" tlacitko="hloubka: 0.015" position="0 0.855 0" radius="0.075" height="0.035" color="#00f3ff"></a-cylinder>
-      <a-text id="restart-text" value="RESTART" position="0 1.04 0" rotation="0 -90 0" align="center" width="2.2" color="#00f3ff"></a-text>
+    <!-- Větší ovládací pult naboku vpravo (otoč se doprava pro nastavení módu, rychlosti a restart) -->
+    <a-entity id="ovladaci-pult" position="0.52 0 0">
+      <!-- Základna a deska pultu -->
+      <a-box position="0 0.41 0" width="0.46" height="0.82" depth="1.05" color="#0d1630"></a-box>
+      <a-box position="0 0.82 0" width="0.48" height="0.02" depth="1.07" material="shader: flat; color: #00f3ff"></a-box>
+
+      <!-- Zadní informační lišta pultu -->
+      <a-box position="0.21 0.94 0" width="0.03" height="0.22" depth="1.05" color="#091126" material="shader: flat"></a-box>
+      <a-text id="pult-info" value="OVLADANI SYSTEMU\nMOD: ZAKLADNI  |  RYCHLOST: STREDNI" position="0.19 0.94 0" rotation="0 -90 0" align="center" width="2.1" color="#00f3ff"></a-text>
+
+      <!-- Sekce 1: Výběr herního módu (vlevo na pultu, z = -0.33) -->
+      <a-text value="MOD HRY" position="-0.17 0.835 -0.33" rotation="-75 -90 0" align="center" width="2.0" color="#8be9fd"></a-text>
+
+      <a-cylinder position="-0.06 0.835 -0.40" radius="0.065" height="0.02" color="#1c2b4d"></a-cylinder>
+      <a-cylinder id="btn-mod-zakladni" tlacitko="hloubka: 0.015" position="-0.06 0.855 -0.40" radius="0.052" height="0.03" color="#00f3ff"></a-cylinder>
+      <a-text value="ZAKLADNI" position="0.04 0.835 -0.40" rotation="-75 -90 0" align="center" width="1.8" color="#ffffff"></a-text>
+
+      <a-cylinder position="-0.06 0.835 -0.25" radius="0.065" height="0.02" color="#1c2b4d"></a-cylinder>
+      <a-cylinder id="btn-mod-pokrocily" tlacitko="hloubka: 0.015" position="-0.06 0.855 -0.25" radius="0.052" height="0.03" color="#1e325c"></a-cylinder>
+      <a-text value="NOVY MOD" position="0.04 0.835 -0.25" rotation="-75 -90 0" align="center" width="1.8" color="#ff8800"></a-text>
+
+      <!-- Oddělovací čára -->
+      <a-box position="0 0.831 -0.14" width="0.44" height="0.005" depth="0.01" material="shader: flat; color: #0a4f70"></a-box>
+
+      <!-- Sekce 2: Nastavení rychlosti (uprostřed pultu, z = 0.04) -->
+      <a-text value="RYCHLOST" position="-0.17 0.835 0.04" rotation="-75 -90 0" align="center" width="2.0" color="#8be9fd"></a-text>
+
+      <a-cylinder position="-0.06 0.835 -0.07" radius="0.058" height="0.02" color="#1c2b4d"></a-cylinder>
+      <a-cylinder id="btn-rychlost-pomala" tlacitko="hloubka: 0.015" position="-0.06 0.855 -0.07" radius="0.045" height="0.03" color="#1e325c"></a-cylinder>
+      <a-text value="POMALA" position="0.04 0.835 -0.07" rotation="-75 -90 0" align="center" width="1.7" color="#ffffff"></a-text>
+
+      <a-cylinder position="-0.06 0.835 0.06" radius="0.058" height="0.02" color="#1c2b4d"></a-cylinder>
+      <a-cylinder id="btn-rychlost-stredni" tlacitko="hloubka: 0.015" position="-0.06 0.855 0.06" radius="0.045" height="0.03" color="#00f3ff"></a-cylinder>
+      <a-text value="STREDNI" position="0.04 0.835 0.06" rotation="-75 -90 0" align="center" width="1.7" color="#ffffff"></a-text>
+
+      <a-cylinder position="-0.06 0.835 0.19" radius="0.058" height="0.02" color="#1c2b4d"></a-cylinder>
+      <a-cylinder id="btn-rychlost-rychla" tlacitko="hloubka: 0.015" position="-0.06 0.855 0.19" radius="0.045" height="0.03" color="#1e325c"></a-cylinder>
+      <a-text value="RYCHLA" position="0.04 0.835 0.19" rotation="-75 -90 0" align="center" width="1.7" color="#ffffff"></a-text>
+
+      <!-- Oddělovací čára -->
+      <a-box position="0 0.831 0.29" width="0.44" height="0.005" depth="0.01" material="shader: flat; color: #0a4f70"></a-box>
+
+      <!-- Sekce 3: Restart hry (vpravo na pultu, z = 0.40) -->
+      <a-cylinder position="-0.04 0.835 0.40" radius="0.075" height="0.02" color="#1c2b4d"></a-cylinder>
+      <a-cylinder id="tlacitko-restart" tlacitko="hloubka: 0.015" position="-0.04 0.855 0.40" radius="0.06" height="0.035" color="#00f3ff"></a-cylinder>
+      <a-text id="restart-text" value="RESTART" position="0.07 0.835 0.40" rotation="-75 -90 0" align="center" width="1.9" color="#00f3ff"></a-text>
     </a-entity>
 
   </a-scene>
